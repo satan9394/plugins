@@ -43,17 +43,21 @@ const MAX_OUTPUT = 200_000
 // list (/provider/v1/models) doesn't name it. SYSTEM_ONE_CLI is the CLI
 // whose request this is, sent as its x-command-code-version.
 const JEV = "typesafe/jev"
-// JEV_ID is what magpie and agents pick (commandcode-plan/jev-1.14); JEV
-// stays the name Command Code's endpoint is asked with.
-const JEV_ID = "jev-1.14"
+// JEV_PINNED is the release Command Code's model page pins (Jev 1.14.0),
+// and JEV_ID is the id magpie and agents pick; JEV stays the floating name.
+const JEV_PINNED = "typesafe/jev-1.14.0"
+const JEV_ID = "jev-1.14.0"
 const SYSTEM_ONE = BASE + "/systemone"
 const SYSTEM_ONE_CLI = "1.88.2"
-// the CLI's resolveSystemOneModel table, plus the versioned names the plan's
-// page uses (commandcode.ai/docs/plans/goat: Jev, Jev 1.14.0)
-const JEV_NAMES = { jev: JEV, "jev-latest": JEV, [JEV]: JEV, "typesafe-ai/jev": JEV, [JEV_ID]: JEV, "jev-1.14.0": JEV }
+// the CLI's resolveSystemOneModel table (floating), plus the pinned names
+// commandcode.ai/models/jev-1-14-0 gives
+const JEV_NAMES = {
+  jev: JEV, "jev-latest": JEV, [JEV]: JEV, "typesafe-ai/jev": JEV,
+  "jev-1.14": JEV_PINNED, [JEV_ID]: JEV_PINNED, [JEV_PINNED]: JEV_PINNED,
+}
 // 32K context and the versioned name are Command Code's own (Jev 1.14.0 on
-// its plan page); the wire id is typesafe/jev.
-const JEV_MODEL = { id: JEV_ID, name: "Jev 1.14", context: 32768, decides: true }
+// its model page); the wire id is typesafe/jev-1.14.0.
+const JEV_MODEL = { id: JEV_ID, name: "Jev 1.14.0", context: 32768, decides: true }
 const ORIGINS = ["https://commandcode.ai", "https://staging.commandcode.ai"]
 const SIGN_IN_TIMEOUT = 10 * 60 * 1000
 

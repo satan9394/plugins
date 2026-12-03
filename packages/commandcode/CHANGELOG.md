@@ -2,11 +2,13 @@
 
 ## 0.1.30
 
-- Jev is listed as `jev-1.14`, named **Jev 1.14**, with Command Code's own
-  32K context window, so magpie offers it as `commandcode-plan/jev-1.14`
-  the way OpenCode Go offers `jev-1.14`. The wire id is still
-  `typesafe/jev`; `jev-1.14.0`, `jev`, `jev-latest` and `typesafe-ai/jev`
-  resolve to it.
+- Jev is listed as `jev-1.14.0`, named **Jev 1.14.0**, with Command Code's
+  own 32K context window, so magpie offers it as
+  `commandcode-plan/jev-1.14.0` — the id, name and window
+  commandcode.ai/models/jev-1-14-0 gives. The pinned release is
+  `typesafe/jev-1.14.0` on the wire; `jev-1.14`, `jev-1.14.0` and
+  `typesafe/jev-1.14.0` resolve to it, while `jev`, `jev-latest` and
+  `typesafe/jev` stay the floating `typesafe/jev` the CLI's table names.
 
 ## 0.1.29
 
