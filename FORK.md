@@ -30,6 +30,34 @@ The upstream npm package of the same name was removed, so only this copy
 serves the `commandcode-plan` provider. The sign-in is kept in
 `~/.config/magpie/plugin-auth.json` and survives removing/re-adding.
 
+## Using it
+
+It is a decision model, not a chat model: agents never pick it, and it does
+not appear in `/v1/models`.
+
+- **As a routing group's classifier** (the main use): in magpie, Routing →
+  the group → classifier, or from a shell:
+
+  ```
+  magpie group set <group> classifier=commandcode-plan/jev-1.14.0 effort=auto
+  ```
+
+  With `effort=auto`, each turn's reasoning effort is the one Jev rates.
+
+- **Directly, through System One**:
+
+  ```
+  curl -s http://127.0.0.1:3425/v1/systemone \
+    -H "Content-Type: application/json" \
+    -d '{"model":"commandcode-plan/jev-1.14.0",
+         "state":"Payments failed for three days.",
+         "questions":{"urgent":{"type":"noul","instructions":"Does this need urgent attention?"}}}'
+  ```
+
+  Question types are `noul` (yes/no probability), `choice` (named options)
+  and `score` (an ordered scale). The reply names the wire model,
+  `typesafe/jev-1.14.0`.
+
 ## Updating
 
 ```
