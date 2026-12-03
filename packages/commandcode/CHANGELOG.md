@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.30
+
+- Jev is listed as `jev-1.14`, named **Jev 1.14**, with Command Code's own
+  32K context window, so magpie offers it as `commandcode-plan/jev-1.14`
+  the way OpenCode Go offers `jev-1.14`. The wire id is still
+  `typesafe/jev`; `jev-1.14.0`, `jev`, `jev-latest` and `typesafe-ai/jev`
+  resolve to it.
+
 ## 0.1.29
 
 - Claude Code's billing line (`x-anthropic-billing-header: …; cch=…;`)

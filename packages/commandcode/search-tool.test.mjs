@@ -65,7 +65,7 @@ test("the models Command Code runs a web search tool for are marked, on the API 
     expect(ms[id].also).toEqual(["@ai-sdk/openai"])
   }
   // the rest are as they were
-  for (const id of ["claude-opus-5-5", "gpt-6-sol", "deepseek/deepseek-v4-pro", "google/gemini-3.8-flash", _internal.JEV]) {
+  for (const id of ["claude-opus-5-5", "gpt-6-sol", "deepseek/deepseek-v4-pro", "google/gemini-3.8-flash", _internal.JEV_ID]) {
     expect(ms[id].searchTool).toBeUndefined()
     expect(ms[id].also).toBeUndefined()
   }

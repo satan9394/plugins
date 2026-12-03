@@ -60,7 +60,7 @@ test("the provider says it decides, and its config lists Jev as a decision model
   await hooks.config(config)
   const p = config.provider["commandcode-plan"]
   expect(p.decide).toBe(true)
-  expect(p.models["typesafe/jev"]).toMatchObject({ name: "Jev", decides: true, tool_call: false })
+  expect(p.models["jev-1.14"]).toMatchObject({ name: "Jev 1.14", decides: true, tool_call: false, limit: { context: 32768 } })
   // the chat models aren't marked
   expect(p.models["claude-sonnet-5"].decides).toBeUndefined()
 })
@@ -74,15 +74,15 @@ test("every plan's list has Jev, marked, though Command Code's list doesn't name
   for (const plan of ["Pro", "GOAT", "Max", "Go"]) {
     _internal.subsSeen.clear()
     const out = await hooks.provider.models(provider, { auth: { type: "api", key: "k-" + plan, metadata: { plan } } })
-    expect(out["typesafe/jev"]?.decides).toBe(true)
-    expect(out["typesafe/jev"].name).toBe("Jev")
+    expect(out["jev-1.14"]?.decides).toBe(true)
+    expect(out["jev-1.14"].name).toBe("Jev 1.14")
     // nothing else is marked
-    expect(Object.values(out).filter((m) => m.decides).map((m) => m.id)).toEqual(["typesafe/jev"])
+    expect(Object.values(out).filter((m) => m.decides).map((m) => m.id)).toEqual(["jev-1.14"])
   }
   // the list can't be had: the default list stands in, Jev with it
   globalThis.fetch = async () => new Response("", { status: 503 })
   const out = await hooks.provider.models(provider, { auth: { type: "api", key: "k", metadata: { plan: "Pro" } } })
-  expect(out["typesafe/jev"]).toBeDefined()
+  expect(out["jev-1.14"]).toBeDefined()
 })
 
 test("a question goes to /provider/v1/systemone as the CLI asks it, and its answer comes back as it came", async () => {
@@ -116,7 +116,7 @@ test("a question goes to /provider/v1/systemone as the CLI asks it, and its answ
 })
 
 test("Jev's other names go as the CLI names it", async () => {
-  for (const name of ["jev", "jev-latest", "typesafe-ai/jev", "typesafe/jev"]) {
+  for (const name of ["jev", "jev-latest", "typesafe-ai/jev", "typesafe/jev", "jev-1.14", "jev-1.14.0"]) {
     const sent = record()
     await ask(await loader(), { ...QUESTION, model: name })
     expect(JSON.parse(sent[0].body).model).toBe("typesafe/jev")

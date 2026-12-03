@@ -7,7 +7,7 @@ import { CommandCodePlugin, _internal } from "./index.mjs"
 // talking leaves out the decision model (Jev, jev.test.mjs), which every
 // plan's list has beside the models it talks to
 const talking = (ms) => {
-  delete ms[_internal.JEV]
+  delete ms[_internal.JEV_ID]
   return ms
 }
 

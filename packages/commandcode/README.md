@@ -171,16 +171,18 @@ way, and magpie answers from models.dev, as its built-in did.
 
 ## Jev, a decision model
 
-Command Code serves TypeSafe's Jev (`typesafe/jev`), a decision model: it
-answers typed questions (`{"state", "questions"}`) with probabilities, and
-holds no conversation. Its `/models` list doesn't name it, so the plugin
-adds it to every plan's list, marked `decides`, and sets `decide` on the
-provider. magpie then offers it as a routing group's classifier and at its
-`/v1/systemone` (as `commandcode-plan/typesafe/jev`), never to an agent to
-chat with. A question goes to `POST /provider/v1/systemone` as the CLI
-(1.88.2) sends it, with the CLI's headers, and Zero Data Retention when the
-switch is on. Command Code decides which plans may use it; a refusal reaches
-magpie with its status, as a chat's does.
+Command Code serves TypeSafe's Jev (`typesafe/jev` on the wire), a decision
+model: it answers typed questions (`{"state", "questions"}`) with
+probabilities, and holds no conversation. Its `/models` list doesn't name
+it, so the plugin adds it to every plan's list, marked `decides`, and sets
+`decide` on the provider. magpie then offers it as `commandcode-plan/jev-1.14`
+(Jev 1.14, 32K context — the name and window Command Code's plan page gives
+it), a routing group's classifier and its `/v1/systemone`, never to an agent
+to chat with. On the wire the question still goes to `POST
+/provider/v1/systemone` as the CLI (1.88.2) sends it, with the CLI's headers
+and `typesafe/jev` as the model, and Zero Data Retention when the switch is
+on. Command Code decides which plans may use it; a refusal reaches magpie
+with its status, as a chat's does.
 
 ## Not included
 

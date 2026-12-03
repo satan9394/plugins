@@ -43,11 +43,17 @@ const MAX_OUTPUT = 200_000
 // list (/provider/v1/models) doesn't name it. SYSTEM_ONE_CLI is the CLI
 // whose request this is, sent as its x-command-code-version.
 const JEV = "typesafe/jev"
+// JEV_ID is what magpie and agents pick (commandcode-plan/jev-1.14); JEV
+// stays the name Command Code's endpoint is asked with.
+const JEV_ID = "jev-1.14"
 const SYSTEM_ONE = BASE + "/systemone"
 const SYSTEM_ONE_CLI = "1.88.2"
-// the CLI's resolveSystemOneModel table
-const JEV_NAMES = { jev: JEV, "jev-latest": JEV, [JEV]: JEV, "typesafe-ai/jev": JEV }
-const JEV_MODEL = { id: JEV, name: "Jev", context: 0, decides: true }
+// the CLI's resolveSystemOneModel table, plus the versioned names the plan's
+// page uses (commandcode.ai/docs/plans/goat: Jev, Jev 1.14.0)
+const JEV_NAMES = { jev: JEV, "jev-latest": JEV, [JEV]: JEV, "typesafe-ai/jev": JEV, [JEV_ID]: JEV, "jev-1.14.0": JEV }
+// 32K context and the versioned name are Command Code's own (Jev 1.14.0 on
+// its plan page); the wire id is typesafe/jev.
+const JEV_MODEL = { id: JEV_ID, name: "Jev 1.14", context: 32768, decides: true }
 const ORIGINS = ["https://commandcode.ai", "https://staging.commandcode.ai"]
 const SIGN_IN_TIMEOUT = 10 * 60 * 1000
 
@@ -351,7 +357,7 @@ function runtimeModel(m) {
 // name: the CLI offers it to every plan, and Command Code answers for the
 // plan when it is asked.
 function withJev(out) {
-  if (!out[JEV]) out[JEV] = runtimeModel(JEV_MODEL)
+  if (!out[JEV_ID]) out[JEV_ID] = runtimeModel(JEV_MODEL)
   return out
 }
 
@@ -1739,7 +1745,7 @@ async function billingLineGone(input, init = {}) {
 
 // ---- the plugin ---------------------------------------------------------------
 
-export const _internal = { googleSchema, noSurrogatePatterns, isGoogle, JEV, reasoningAsked, NO_THOUGHT, projectSlug, subsSeen, extraSeen, waits, liveKey, failure, goModels, refuses, GO_MODELS, GO_REFUSED, zdrOn, webSearch, searchCount, WEB_SEARCH }
+export const _internal = { googleSchema, noSurrogatePatterns, isGoogle, JEV, JEV_ID, reasoningAsked, NO_THOUGHT, projectSlug, subsSeen, extraSeen, waits, liveKey, failure, goModels, refuses, GO_MODELS, GO_REFUSED, zdrOn, webSearch, searchCount, WEB_SEARCH }
 
 export async function CommandCodePlugin({ client, magpie } = {}) {
   // isGo keeps a key as Go's, for its models and endpoint: in the
